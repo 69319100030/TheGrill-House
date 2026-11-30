@@ -1,0 +1,806 @@
+/* =========================================
+   1. ตัวแปรสีและฟอนต์ (Color Palette & Typography)
+   ========================================= */
+:root {
+    --bg-cream: #FAF7F2;
+    --bg-cream-alt: #F2ECE1;
+    --bg-dark: #231F1E;
+    --bg-dark-card: #2E2927;
+    --text-dark: #231F1E;
+    --text-muted: #5C534E;
+    --text-light: #F5EFE6;
+    --color-primary: #8B151B;
+    --color-primary-hover: #6E0F14;
+    --color-accent: #F5B82E;
+    --color-accent-hover: #E0A31B;
+    --border-light: #E6DFD5;
+    --shadow-sm: 0 4px 12px rgba(35, 31, 30, 0.06);
+    --shadow-md: 0 10px 25px rgba(35, 31, 30, 0.12);
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   2. Reset & Base Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-cream);
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+/* =========================================
+   3. Buttons & Hover Effects
+   ========================================= */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.btn-accent {
+    background-color: var(--color-accent);
+    color: var(--text-dark);
+}
+
+.btn-accent:hover {
+    background-color: var(--color-accent-hover);
+}
+
+.btn-outline-light {
+    background-color: rgba(35, 31, 30, 0.65);
+    border-color: var(--text-light);
+    color: var(--text-light);
+    backdrop-filter: blur(4px);
+}
+
+.btn-outline-light:hover {
+    background-color: var(--text-light);
+    color: var(--text-dark);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-lg {
+    padding: 14px 34px;
+    font-size: 1.1rem;
+}
+
+.btn-sm {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   4. Sticky Navbar
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-bottom: 2px solid rgba(245, 184, 46, 0.25);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    background-color: rgba(35, 31, 30, 0.97);
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-logo {
+    height: 58px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.logo-link:hover .nav-logo {
+    transform: scale(1.05);
+}
+
+.brand-name {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--text-light);
+}
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.nav-list {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-link {
+    font-size: 0.98rem;
+    font-weight: 500;
+    color: var(--text-light);
+    position: relative;
+    padding: 4px 0;
+    transition: var(--transition);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--color-accent);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--color-accent);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-light);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   5. Hero Section
+   ========================================= */
+.hero-section {
+    background-color: var(--bg-dark);
+}
+
+.hero-banner-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.hero-banner-img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay-actions {
+    background: linear-gradient(to top, rgba(35, 31, 30, 0.98) 15%, rgba(35, 31, 30, 0.7) 100%);
+    padding: 36px 0 48px;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--color-accent);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 14px;
+}
+
+.hero-content h1 {
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #FFFFFF;
+}
+
+.hero-content p {
+    font-size: clamp(1rem, 1.8vw, 1.15rem);
+    color: var(--text-light);
+    max-width: 680px;
+    margin: 0 auto 24px;
+    opacity: 0.9;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* =========================================
+   6. Section Headers
+   ========================================= */
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-subtitle {
+    display: inline-block;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-primary);
+    margin-bottom: 6px;
+}
+
+.section-title {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.section-desc {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   7. Highlights Section (5 Icons)
+   ========================================= */
+.highlights-section {
+    background-color: var(--bg-cream);
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.highlight-card {
+    background-color: #FFFFFF;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 28px 18px;
+    text-align: center;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+.highlight-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--color-accent);
+    box-shadow: var(--shadow-md);
+}
+
+.icon-box {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.highlight-card:hover .icon-box {
+    transform: scale(1.08);
+}
+
+.icon-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.highlight-card h3 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.highlight-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* =========================================
+   8. Signature Menu Section (Product Grid)
+   ========================================= */
+.menu-section {
+    background-color: var(--bg-cream-alt);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.menu-card {
+    background-color: #FFFFFF;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--border-light);
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+}
+
+.menu-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-md);
+}
+
+.menu-img-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background-color: #F8F5F0;
+}
+
+.menu-img-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.menu-card:hover .menu-img-wrapper img {
+    transform: scale(1.05);
+}
+
+.menu-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.menu-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.menu-title-row h3 {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.menu-price {
+    background-color: var(--color-accent);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 1.1rem;
+    padding: 4px 14px;
+    border-radius: 50px;
+}
+
+.menu-detail {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+/* =========================================
+   9. Promotion Section
+   ========================================= */
+.promo-section {
+    background-color: var(--bg-cream);
+}
+
+.promo-box {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    border: 2px solid var(--color-accent);
+}
+
+.promo-image-col {
+    height: 100%;
+    background-color: #1A1716;
+}
+
+.promo-image-col img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+}
+
+.promo-content-col {
+    padding: 48px;
+}
+
+.promo-tag {
+    display: inline-block;
+    background-color: var(--color-primary);
+    color: #FFFFFF;
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 1.5px;
+    font-size: 0.9rem;
+    padding: 5px 16px;
+    border-radius: 50px;
+    margin-bottom: 16px;
+}
+
+.promo-content-col h2 {
+    font-size: clamp(1.7rem, 2.8vw, 2.3rem);
+    color: var(--color-accent);
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.promo-content-col p {
+    color: var(--text-light);
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.promo-list {
+    margin-bottom: 28px;
+}
+
+.promo-list li {
+    margin-bottom: 8px;
+    font-size: 0.98rem;
+    color: #FFFFFF;
+}
+
+/* =========================================
+   10. Footer
+   ========================================= */
+.footer {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 64px 0 24px;
+    border-top: 3px solid var(--color-primary);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 48px;
+}
+
+.footer-logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 16px;
+}
+
+.footer-brand p {
+    color: #C9C1B8;
+    font-size: 0.95rem;
+    max-width: 340px;
+}
+
+.footer h4 {
+    font-size: 1.15rem;
+    color: var(--color-accent);
+    margin-bottom: 18px;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--color-accent);
+    padding-left: 6px;
+}
+
+.footer-contact p {
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+    color: #E2DBD2;
+}
+
+.footer-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.88rem;
+    color: #9E958D;
+}
+
+/* =========================================
+   11. Modal
+   ========================================= */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0, 0, 0, 0.7);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background-color: var(--bg-cream);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    text-align: center;
+    box-shadow: var(--shadow-md);
+    border-top: 6px solid var(--color-primary);
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 1.8rem;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.modal-close:hover {
+    color: var(--color-primary);
+}
+
+.modal-logo {
+    width: 85px;
+    margin: 0 auto 12px;
+}
+
+.selected-item {
+    background-color: var(--bg-cream-alt);
+    color: var(--color-primary);
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin: 12px 0 20px;
+}
+
+.order-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.order-form input,
+.order-form select {
+    padding: 12px 16px;
+    border: 1px solid #D3C9BC;
+    border-radius: 8px;
+    font-family: 'Prompt', sans-serif;
+    font-size: 0.95rem;
+    background-color: #FFFFFF;
+}
+
+.order-form input:focus,
+.order-form select:focus {
+    outline: none;
+    border-color: var(--color-primary);
+}
+
+/* =========================================
+   12. Responsive Design (Tablet & Mobile)
+   ========================================= */
+@media (max-width: 1024px) {
+    .highlights-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .promo-content-col {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: -100%;
+        width: 100%;
+        height: calc(100vh - 80px);
+        background-color: var(--bg-dark);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: 40px 24px;
+        gap: 24px;
+        transition: 0.35s ease;
+    }
+
+    .nav-menu.active {
+        left: 0;
+    }
+
+    .nav-list {
+        flex-direction: column;
+        gap: 20px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
+    }
+
+    .highlights-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+
+    .promo-box {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-image-col img {
+        min-height: 260px;
+        max-height: 340px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        margin: 0 auto 16px;
+    }
+
+    .footer-brand p {
+        margin: 0 auto;
+    }
+
+    .footer-buttons {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-content-col {
+        padding: 24px 20px;
+    }
+}
